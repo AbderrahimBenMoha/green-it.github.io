@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation Éco-conçue - Équilibre Performance/Visuel</title>
+    <style>
+        /* CSS optimisé - Thème clair, images uniquement sur produits physiques */
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            --ps-blue: #00439c;
+            --bg-color: #ffffff;
+            --card-bg: #f5f6f8;
+            --border-color: #e0e0e0;
+            --badge-bg: #333;
+            --text-primary: #1f1f1f;
+            --text-secondary: #555555;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            display: grid;
+            gap: 25px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1, h2, h3 { margin: 0; font-weight: 600; color: var(--text-primary); }
+        h1 { font-size: 1.6rem; }
+        h2 { font-size: 1.4rem; }
+        p { margin: 0; color: var(--text-secondary); font-size: 0.95rem; }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Style de base pour les images optimisées */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            /* Placeholder gris clair en attendant le chargement */
+            background-color: #eee; 
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--ps-blue);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+
+        .btn-alt {
+            display: inline-block;
+            background: #e0e0e0;
+            color: #1f1f1f;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .badge {
+            background: var(--badge-bg);
+            color: #fff;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* En-tête */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--ps-blue);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header nav { display: flex; gap: 20px; font-weight: 500; }
+        header nav a:hover { color: var(--ps-blue); }
+        
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .header-actions input {
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 10px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        /* Grilles sections */
+        .accessories .grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+        .games .grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        
+        /* Spécifique Accessoires pour alignement avec images */
+        .accessories .card { text-align: center; align-items: center; padding: 15px; }
+        .accessories h3 { margin: 10px 0; font-size: 1.1rem; }
+        .accessories img { margin-bottom: 10px; }
+
+        .games .badge-row { display: flex; gap: 4px; margin-top: auto; }
+
+        /* PS Plus */
+        .psplus-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .psplus-icon { width: 20px; height: 20px; background: #FFD700; border-radius: 4px; }
+        
+        .tier { border-top: 4px solid #ccc; text-align: center; justify-content: space-between; }
+        .tier-essential { border-top-color: #757575; }
+        .tier-extra { border-top-color: #dfc900; }
+        .tier-premium { border-top-color: #1f1f1f; }
+        
+        .tier h3 { font-size: 1.2rem; margin-bottom: 5px; }
+
+        /* 30 Ans */
+        .anniversary {
+            background: linear-gradient(135deg, #f5f6f8 0%, #e0e0e0 100%);
+            text-align: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" aria-label="Accueil PlayStation">
+            <svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true">
+                <text x="0" y="24" font-family="sans-serif" font-weight="900" font-size="28" fill="var(--ps-blue)" letter-spacing="-2">PS</text>
+            </svg>
+        </a>
+        <nav>
+            <a href="#">PS5</a>
+            <a href="#">PS4</a>
+            <a href="#">Boutique</a>
+            <a href="#">Actualités</a>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn" style="padding: 6px 12px;">Connexion</a>
+            <input type="search" placeholder="Rechercher" aria-label="Rechercher sur le site">
+        </div>
+    </header>
+
+    <section class="card">
+        <div style="max-width: 800px;">
+            <span class="badge" style="background: var(--ps-blue); margin-bottom: 10px;">En vedette</span>
+            <h1 style="font-size: 2rem; margin-bottom: 10px;">Crimson Desert</h1>
+            <h2>Toujours plus loin...</h2>
+            <p style="margin: 15px 0;">Sillonnez le vaste continent de Pywel et redonnez à votre clan décimé sa splendeur d'antan dans une nouvelle aventure ambitieuse en monde ouvert. Disponible dès maintenant.</p>
+            <div style="display:flex; gap:10px;">
+                <a href="#" class="btn">Voir la bande-annonce</a>
+                <a href="#" class="btn-alt">Acheter maintenant</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="accessories">
+        <h2>Découvrez toutes les consoles et accessoires PS5</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="Console-Sony-PS5.jpg" alt="Console PlayStation 5 éco-conçue" loading="lazy" width="200" height="200">
+                <h3>Console PS5</h3>
+                <a href="#" class="btn" style="margin-top: auto; width: 100%; box-sizing: border-box;">Acheter</a>
+            </div>
+            <div class="card">
+                <img src="facades-Console.webp" alt="Façades de console PS5 colorées" loading="lazy" width="200" height="200">
+                <h3>Façades PS5</h3>
+                <a href="#" class="btn" style="margin-top: auto; width: 100%; box-sizing: border-box;">Acheter</a>
+            </div>
+            <div class="card">
+                <img src="DualSense-Edge-Main.webp" alt="Manette sans fil DualSense blanche" loading="lazy" width="200" height="200">
+                <h3>Manettes DualSense</h3>
+                <a href="#" class="btn" style="margin-top: auto; width: 100%; box-sizing: border-box;">Acheter</a>
+            </div>
+            <div class="card">
+                <img src="elite-black-mic.webp" alt="Casque-micro sans fil PULSE 3D éco-conçu" loading="lazy" width="200" height="200">
+                <h3>Casques-micros Pulse</h3>
+                <a href="#" class="btn" style="margin-top: auto; width: 100%; box-sizing: border-box;">Acheter</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="games">
+        <h2>Les incroyables jeux PS4 et PS5</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>ARC Raiders</h3>
+                <div class="badge-row"><span class="badge">PS5</span></div>
+            </div>
+            <div class="card">
+                <h3>Astro Bot</h3>
+                <div class="badge-row"><span class="badge">PS5</span></div>
+            </div>
+            <div class="card">
+                <h3>Battlefield 6</h3>
+                <div class="badge-row"><span class="badge">PS5</span></div>
+            </div>
+            <div class="card">
+                <h3>Call of Duty®</h3>
+                <div class="badge-row"><span class="badge">PS5</span><span class="badge">PS4</span></div>
+            </div>
+            <div class="card">
+                <h3>Death Stranding 2</h3>
+                <div class="badge-row"><span class="badge">PS5</span></div>
+            </div>
+            <div class="card">
+                <h3>EA SPORTS FC™ 26</h3>
+                <div class="badge-row"><span class="badge">PS5</span><span class="badge">PS4</span></div>
+            </div>
+            <div class="card">
+                <h3>Ghost of Yōtei</h3>
+                <div class="badge-row"><span class="badge">PS5</span></div>
+            </div>
+            <div class="card">
+                <h3>Marathon</h3>
+                <div class="badge-row"><span class="badge">PS5</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="psplus card" style="background: #ffffff;">
+        <div class="psplus-header">
+            <div class="psplus-icon" aria-hidden="true"></div>
+            <h1>Découvrez PlayStation Plus</h1>
+        </div>
+        <p>Jouez à des centaines de jeux PlayStation classiques, PS5 et PS4 incontournables.</p>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div class="card tier tier-essential">
+                <div>
+                    <h3>Essential</h3>
+                    <p style="margin-top: 10px;">De nouveaux jeux à télécharger chaque mois, le multijoueur en ligne et plus encore.</p>
+                </div>
+                <a href="#" class="btn-alt" style="margin-top: 15px;">En savoir plus</a>
+            </div>
+            <div class="card tier tier-extra">
+                <div>
+                    <h3>Extra</h3>
+                    <p style="margin-top: 10px;">Découvrez un catalogue de centaines de jeux PS4 et PS5 téléchargeables.</p>
+                </div>
+                <a href="#" class="btn-alt" style="margin-top: 15px;">En savoir plus</a>
+            </div>
+            <div class="card tier tier-premium">
+                <div>
+                    <h3>Premium</h3>
+                    <p style="margin-top: 10px;">Profitez de jeux classiques, d'essais de jeux et du streaming dans le cloud.</p>
+                </div>
+                <a href="#" class="btn-alt" style="margin-top: 15px;">En savoir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" style="text-align: center; padding: 40px 20px;">
+        <h3 style="color: var(--text-secondary); margin-bottom: 10px; font-weight: normal; font-size: 1rem;">PlayStation Store</h3>
+        <h2 style="font-size: 1.8rem; margin-bottom: 15px;">De nouvelles remises sur le PlayStation Store</h2>
+        <p style="margin: 0 auto 20px auto; max-width: 600px;">Découvrez les dernières offres et promos saisonnières sur les meilleurs jeux et contenus additionnels pour PS5 et PS4.</p>
+        <a href="#" class="btn" style="background-color: #E5412A; color: white;">Voir toutes les offres</a>
+    </section>
+
+    <section class="anniversary card">
+        <h1 style="color: #d70021;">30th Anniversary</h1>
+        <p style="max-width: 600px; margin: 10px auto;">Joignez-vous aux festivités tandis que nous célébrons les 30 ans de PlayStation avec une série d'événements spéciaux.</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap: wrap;">
+            <a href="#" class="btn">Rejoindre les festivités</a>
+            <a href="#" class="btn-alt">Explorer notre histoire</a>
+        </div>
+    </section>
+
+</body>
+</html>
